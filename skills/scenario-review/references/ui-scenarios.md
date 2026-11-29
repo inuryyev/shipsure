@@ -6,6 +6,8 @@ Use this reference whenever an in-scope project has a user interface: plain HTML
 
 Discover routes, templates, page/component trees, dialogs, forms and multi-step flows. Trace navigation links and user actions to handlers, API contracts, stored state and the next screen. Reconcile documentation/design requirements with what is implemented, including promised screens that are missing. Existing markup alone is not a specification of correct behavior.
 
+Use [behavior-model.md](behavior-model.md) to derive different expected journeys from persisted history and business rules, not just the visible screen. The same route and role can require different steps for different record states. Compare both sides of a condition, and follow a transition into the next task, reload and re-entry where relevant; individual screens passing in isolation does not establish that their combined journey works.
+
 Build a compact screen/step matrix in the project map for relevant actors and states:
 
 | What to capture | Examples of an explicit rule |

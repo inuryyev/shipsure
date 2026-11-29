@@ -2,7 +2,7 @@
 
 **Improve code quality through meaningful test scenarios.**
 
-ShipSure is an open-source skill that helps you discover which behaviors your code gets wrong, which scenarios are missing, and what needs testing. It scans your existing project and presents a prioritized issue list directly in the chat, with evidence and concrete correction/test plans. The scan leaves application code and tests unchanged. You decide what the assistant fixes afterward.
+ShipSure is an open-source skill that helps you discover which behaviors your code gets wrong, which scenarios are missing, and what needs testing. It builds a behavior model from your project's purpose, actors, data, business rules and connected flows, then derives scenarios to investigate. It scans your existing project and presents a prioritized issue list directly in the chat, with evidence and concrete correction/test plans. The scan leaves application code and tests unchanged. You decide what the assistant fixes afterward.
 
 **Currently tested only with Codex**, using small synthetic Python projects and a local HTML/JavaScript checkout. ShipSure's workflow runs through Codex and its normal development tools; broader real-world reliability and behavior in other coding assistants have not been validated.
 
@@ -76,10 +76,27 @@ For example, it can investigate a company checkout missing a required tax ID inp
 
 Your application needs a runnable local/test environment and suitable tools for browser verification. ShipSure does not install browser tooling or change project dependencies during a scan. If a prerequisite is missing, it reviews the source and explicitly reports which UI checks were not run. Access to your existing browser tabs, windows or signed-in sessions requires your explicit permission for the current task; isolated tests use fresh contexts and synthetic/test accounts.
 
+## Scenarios adapt to the project
+
+ShipSure derives review questions from the product it discovers. Its references provide reasoning patterns, not a fixed list of required screens or features. A marketplace, document-processing library and background worker can have different actors, state and invariants. A project without a UI does not acquire imaginary screens or account flows.
+
+For each relevant goal, it maps the starting facts, branch decisions, allowed transitions, expected/forbidden effects and connected later tasks. It compares meaningful states and asks what should happen, what should be skipped, what must remain intact and what changes after an earlier action. For example:
+
+| Evidence from a particular project's rules | Scenarios to investigate |
+| --- | --- |
+| Setup is needed only for a new record | New versus existing records; incomplete versus complete data if defined; repeat entry without duplicate identity or repeated setup. |
+| An additional capability preserves existing capabilities | Enable it, perform the new task, then revisit the previously allowed task; distinguish memberships from the active view. |
+| Editing invalidates a prior approval | Approve → edit → attempt the protected operation; then approve the new revision and retry. |
+| A selected preference or historical snapshot must persist | Check the immediate result, reload/re-entry, and later edits against the original stored invariant. |
+
+These are illustrations, not rules imposed on every project. Expected behavior comes from user instructions, product documentation, contracts and supported inferences. If a consequential rule is missing or conflicting, the assistant records the uncertainty and asks a focused product question while continuing other work. It cannot infer every unstated product intention from code alone.
+
+You do not need to enumerate screens or test cases, create a configuration file or enable a separate mode. `$scenario-review` uses this workflow by default. You can supply extra product rules in ordinary language in the same chat; they become project-local review context under the normal record/privacy rules. The scan reports which discovered areas, branches and transitions were investigated and which checks ran. It does not promise every possible scenario or universal correctness.
+
 ## Workflow
 
 1. Discover first-party modules, UI screens/fields, user/API/background flows, business rules, permissions, and tests, maintaining an inventory of review coverage.
-2. Investigate behavior across those areas and their connections, using code evidence and local reproduction when practical.
+2. Model the project's decisions and state transitions, derive contrasting and connected scenarios, and investigate them with code evidence and local reproduction when practical.
 3. Present the prioritized issue list in the chat, with impact, evidence, a correction plan and a meaningful test scenario.
 4. After a user correction request, implement the selected fixes and verify them with the relevant checks.
 
@@ -97,7 +114,7 @@ Default scans keep application code and tests unchanged. Explicit read-only or n
 
 ## Validation and compatibility
 
-**Evaluated in Codex only so far.** The [UI validation](evaluations/ui-validation.md) records the local HTML/JavaScript evaluation and its actual browser evidence. The [chat-report validation](evaluations/chat-report-validation.md) checked the default no-code-edit report and an ordinary follow-up repair request on a synthetic Python fixture. Earlier [reservation](evaluations/validation.md) and [discovery](evaluations/discovery-validation.md) results are historical Codex evaluation snapshots.
+**Evaluated in Codex only so far.** The [behavior-model validation](evaluations/behavior-validation.md) records independent runs on two different synthetic domains. The [UI validation](evaluations/ui-validation.md) records the earlier local HTML/JavaScript evaluation and its actual browser evidence. The [chat-report validation](evaluations/chat-report-validation.md) checked the default no-code-edit report and an ordinary follow-up repair request on a synthetic Python fixture. Earlier [reservation](evaluations/validation.md) and [discovery](evaluations/discovery-validation.md) results are historical Codex evaluation snapshots.
 
 The skill is supplied as instructions and reference files, and Codex performs the actual repository inspection, diagnostics and user-requested edits. Behavior in other coding assistants has not been tested. The current evidence also does not establish effectiveness across large real-world projects or other language/framework stacks.
 
@@ -110,6 +127,7 @@ skills/
     ├── agents/
     │   └── openai.yaml
     └── references/
+        ├── behavior-model.md
         ├── discovery-workflow.md
         ├── scenario-catalog.md
         ├── ui-scenarios.md
@@ -130,7 +148,7 @@ Records use stable IDs and preserve prior run evidence so a later review can res
 
 Issues and proposals are welcome. Useful starting points include real examples of missed scenarios, evidence-based review practices, and tests that demonstrate a failure and verify its fix. Remove private code, credentials, and personal information from public contributions.
 
-Use the [behavioral evaluation](evaluations/README.md) for review-only scope and resumable records, the [project discovery evaluation](evaluations/discovery.md) for a run without a supplied list of modules or defects, and the [UI evaluation](evaluations/ui.md) for rendered fields and user journeys. Passing a fixture's baseline tests alone does not validate the skill.
+Use the [behavioral evaluation](evaluations/README.md) for review-only scope and resumable records, the [project discovery evaluation](evaluations/discovery.md) for a run without a supplied list of modules or defects, the [UI evaluation](evaluations/ui.md) for rendered fields and user journeys, and the [behavior-model evaluation](evaluations/behavior.md) for project-specific branching and connected workflows. Passing a fixture's baseline tests alone does not validate the skill.
 
 ## License
 

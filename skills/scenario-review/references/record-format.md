@@ -29,6 +29,7 @@ Record:
 - Coverage inventory for the requested scope, including discovered applications/packages, modules, non-UI entry points, and their connections.
 - For a UI, a compact screen/step matrix: routes, actors/states, expected present/absent/required/editable controls, displayed information, transitions and expectation sources; include links to the implementing components/handlers.
 - Business invariants with their sources. Label inferred expectations and unresolved decisions.
+- A compact behavior model when relevant: actor goals, authoritative data/history, independent state dimensions, supported decision branches and transitions, preserved invariants, and connected later journeys. Link [behavior-model.md](behavior-model.md) scenarios to the same coverage inventory; do not create an unrelated checklist.
 - Relevant code, storage, dependencies, and verification commands with working directories.
 - Review boundary, requested mode, exclusions, and any authorization constraints.
 - Last reviewed run ID, base commit/branch when available, and relevant dirty/untracked files. A commit alone does not identify an uncommitted working tree.
@@ -66,6 +67,8 @@ Keep two independent fields:
 A `supported` static assessment can have `not-run` verification. A failing suite or environment error does not establish an `observed-failing` scenario unless the failure demonstrates the behavior. After a verified correction, update the current assessment and link the resolved finding; keep the earlier failure in its run record.
 
 For UI scenarios also record the screen/route and step, role/test data, interaction sequence, expected versus observed rendered fields/content/transition, and evidence layer (`source`, `component`, `browser`, or `visual`). Record the actual browser/runtime and viewport for browser-dependent checks, plus safely observed request/state outcomes where relevant. Source inspection is not an executed UI check; a passing API check does not make the linked browser scenario `observed-passing`. Missing tools, test accounts or session permission must be explicit blockers/limits.
+
+For stateful or branching scenarios, include starting persisted state and how it was established, session/view state, the ordered actions, required and forbidden outcomes, unchanged data/identity/capabilities, and the contrasting branch or later journey being checked. Record relevant reload/re-entry observations separately from immediate success. A seed, direct API call or mock used to isolate a branch must not be presented as an end-to-end user journey.
 
 ## Finding ledger: `findings.md`
 

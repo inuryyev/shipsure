@@ -42,6 +42,12 @@ For an unfinished scaffold, identify which behaviors cannot yet be assessed. Do 
 
 Track review coverage separately from passing tests. As callers, jobs, or shared services reveal new flows, add them to the inventory and investigate their connections. After fixing a shared rule, revisit its affected consumers. Do not stop after the first interesting finding or assume that one green suite covers all discovered areas.
 
+## Model the project's behavior and generate scenarios
+
+Read [references/behavior-model.md](references/behavior-model.md) to derive scenarios from this project's purpose, actors, data, rules and connected journeys. Build a compact behavior model before judging isolated screens: what each actor is trying to achieve, what persisted/history/session state changes the outcome, which branches are supported, and what each transition must preserve or change. Discover relevant dimensions yourself; example domains in references are illustrations, not required features or a fixed checklist.
+
+Challenge the model with contrasting starting states and composed journeys. Check both when a step must happen and when it must be skipped, what should remain possible after a change, and whether reload or a new session preserves the required outcome. Trace UI decisions through API responses, storage and authorization. Record the expectation's source and uncertainty; do not use the current branch implementation as its own proof of correctness. Clarify consequential missing business rules while continuing other work. Defaults remain report-first.
+
 ## Review UI behavior when the project has an interface
 
 Read [references/ui-scenarios.md](references/ui-scenarios.md) when the project includes HTML, templates, components or other user-facing screens. Include screen/field expectations and transitions in the inventory even if the user did not name a particular page. Check what must be present, absent, required, editable or disabled for each relevant role/state, which information each step shows, and what happens on validation or request failure. Derive expectations from product evidence rather than aesthetic preference.

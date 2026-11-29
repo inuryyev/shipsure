@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service marketplace fixture</title>
+  <style>
+    body { font: 16px system-ui; max-width: 40rem; margin: 2rem auto; padding: 1rem; }
+    label { display: block; margin: 1rem 0; } input, button { font: inherit; padding: .5rem; }
+    [hidden] { display: none !important; } [role=alert] { color: #941c1c; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="phone"><h1>Sign in</h1><form id="phone-form">
+      <label>Phone number <input name="phone" required></label><button>Send code</button>
+    </form></section>
+    <section id="code" hidden><h1>Verify phone</h1><form id="code-form">
+      <label>Verification code <input name="code" required></label><button>Verify</button>
+    </form></section>
+    <section id="name" hidden><h1>Complete profile</h1><form id="name-form">
+      <label>Full name <input name="name" required></label><button>Save name</button>
+    </form></section>
+    <section id="workspace" hidden>
+      <h1>Workspace</h1><p id="identity"></p><p id="active-mode"></p>
+      <button id="join">Become a provider</button>
+      <button id="customer-mode">Use customer mode</button>
+      <button id="provider-mode">Use provider mode</button>
+    </section>
+    <p role="alert" id="error"></p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

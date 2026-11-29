@@ -24,6 +24,8 @@ Work through higher-risk areas first, then continue the remaining inventory. Tra
 
 For each discovered journey, select applicable dimensions from [scenario-catalog.md](scenario-catalog.md): normal path, invalid/empty/boundary input, roles and ownership, state transitions, dependency failure, and retries/concurrency where the architecture supports them. Do not expand every combination mechanically.
 
+Use [behavior-model.md](behavior-model.md) to generate project-specific questions and contrasting scenarios from the inventory. Include missing branches implied by supported rules, not only paths that already have a page or handler. Connect a change in one area to later tasks and re-entry in others; a role, status or profile update can break a previously valid journey. Record which branch/state combinations were examined and which remain uncertain.
+
 Investigate relevant security failures as reachable product behaviors: unauthenticated or wrong-owner access, cross-tenant effects, untrusted input reaching a sensitive operation, secret exposure in responses/logging, and unsafe upload/output handling when those surfaces exist. Check the actual enforcement layers and use benign local reproductions. A risky-looking API call without a reachable input path is a candidate, not a confirmed exploit. Do not probe a live system or inspect private sessions merely because they are available.
 
 Reconcile requirements with behavior. A promised operation that does nothing can be a confirmed defect. A feature common in similar products is only an idea unless this project's needs support it. Distinguish demonstrated failures, missing test protection, optional improvements, and unanswered product decisions.
