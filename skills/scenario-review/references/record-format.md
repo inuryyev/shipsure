@@ -27,6 +27,7 @@ Record:
 
 - Product purpose and selected flow; actors, entry points, states, and side effects.
 - Coverage inventory for the requested scope, including discovered applications/packages, modules, non-UI entry points, and their connections.
+- For a UI, a compact screen/step matrix: routes, actors/states, expected present/absent/required/editable controls, displayed information, transitions and expectation sources; include links to the implementing components/handlers.
 - Business invariants with their sources. Label inferred expectations and unresolved decisions.
 - Relevant code, storage, dependencies, and verification commands with working directories.
 - Review boundary, requested mode, exclusions, and any authorization constraints.
@@ -63,6 +64,8 @@ Keep two independent fields:
 | Verification | `observed-passing`: executed check supports this scenario; `observed-failing`: executed check demonstrates its failure; `not-run`: no relevant check executed; `blocked`: execution prevented, with a reason. |
 
 A `supported` static assessment can have `not-run` verification. A failing suite or environment error does not establish an `observed-failing` scenario unless the failure demonstrates the behavior. After a verified correction, update the current assessment and link the resolved finding; keep the earlier failure in its run record.
+
+For UI scenarios also record the screen/route and step, role/test data, interaction sequence, expected versus observed rendered fields/content/transition, and evidence layer (`source`, `component`, `browser`, or `visual`). Record the actual browser/runtime and viewport for browser-dependent checks, plus safely observed request/state outcomes where relevant. Source inspection is not an executed UI check; a passing API check does not make the linked browser scenario `observed-passing`. Missing tools, test accounts or session permission must be explicit blockers/limits.
 
 ## Finding ledger: `findings.md`
 

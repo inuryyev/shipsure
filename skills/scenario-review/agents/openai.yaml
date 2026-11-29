@@ -1,4 +1,4 @@
 interface:
   display_name: "ShipSure Scenario Review"
-  short_description: "Scan projects and list actionable findings in chat"
-  default_prompt: "Use $scenario-review to scan this whole project and list issues, evidence, and correction/test plans in chat without changing application code or tests."
+  short_description: "Review code and UI flows; list evidence-backed issues"
+  default_prompt: "Use $scenario-review to scan this whole project, including its UI fields and user journeys, and list evidence and test plans in chat without changing application code or tests."

@@ -1,6 +1,6 @@
 # Behavioral evaluation
 
-All evaluation records currently in this repository were produced in Codex with synthetic Python fixtures. Behavior in other coding assistants and on large real-world projects has not been validated.
+All evaluation records currently in this repository were produced in Codex with synthetic fixtures. The earlier fixtures use Python; the [UI evaluation](ui.md) adds a local HTML/JavaScript interface with a Python backend. Behavior in other coding assistants and on large real-world projects has not been validated.
 
 This procedure exercises explicit review-only, repair, and verification modes. For default discovery without supplied flow names, use the separate [whole-project evaluation](discovery.md).
 

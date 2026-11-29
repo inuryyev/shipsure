@@ -1,6 +1,6 @@
 ---
 name: scenario-review
-description: Run ShipSure on an existing project to discover its modules and flows and present a prioritized issue list in chat, with code evidence and concrete correction/test plans. Use for whole-project quality reviews or finding bugs, security-relevant gaps and missing scenarios without a supplied checklist. Scans do not change application code or tests; fixes follow a user request. Not for routine edits or style-only reviews.
+description: Run ShipSure on an existing project to inspect its modules, UI screens and user flows and present a prioritized issue list in chat, with evidence and correction/test plans. Use for project quality reviews, missing or forbidden UI fields, broken form/step behavior, bugs and security-relevant gaps without a supplied checklist. Scans do not change application code or tests; fixes follow a user request. Not for routine edits or style-only reviews.
 ---
 
 # Scenario Review
@@ -32,6 +32,7 @@ Build a compact map of:
 
 - Actors and permissions; public and internal entry points.
 - Discovered modules and flows, their states, transitions, side effects, and business invariants.
+- UI routes/screens and multi-step journeys where present, including the role/state rules for visible information and controls; trace these through handlers, requests and resulting state.
 - External dependencies, persistence boundaries, and existing verification commands.
 - Sources for expected behavior, unresolved decisions, and excluded areas.
 
@@ -40,6 +41,14 @@ Distinguish explicit requirements, conventions inferred from the project, and as
 For an unfinished scaffold, identify which behaviors cannot yet be assessed. Do not invent a running product or report hypothetical bugs as findings.
 
 Track review coverage separately from passing tests. As callers, jobs, or shared services reveal new flows, add them to the inventory and investigate their connections. After fixing a shared rule, revisit its affected consumers. Do not stop after the first interesting finding or assume that one green suite covers all discovered areas.
+
+## Review UI behavior when the project has an interface
+
+Read [references/ui-scenarios.md](references/ui-scenarios.md) when the project includes HTML, templates, components or other user-facing screens. Include screen/field expectations and transitions in the inventory even if the user did not name a particular page. Check what must be present, absent, required, editable or disabled for each relevant role/state, which information each step shows, and what happens on validation or request failure. Derive expectations from product evidence rather than aesthetic preference.
+
+Trace the interface and its underlying implementation together. Use existing component or isolated browser checks when available and authorized; do not treat an API test as proof that a field is rendered or a user can complete the flow. Keep source-only, simulated-DOM, real-browser and visual observations distinct. If runtime tooling, test data or permission is missing, continue the source review and label the affected UI execution as blocked/not run with the concrete prerequisite. Do not claim the interface passed.
+
+Existing user browser tabs, windows and signed-in sessions require explicit permission for the current task, including read-only inspection. An authorized isolated test browser must use a fresh temporary context and fixture/test data. Follow the host's browser-control rules and do not reuse a user's profile, cookies or sessions. Default scans still do not edit application/test files or install missing tooling.
 
 ## Derive and investigate scenarios
 
@@ -85,6 +94,8 @@ Store only the code references and sanitized evidence needed to explain the resu
 The default deliverable is a prioritized issue list visible in the chat itself. Use a numbered list or compact table with stable finding IDs, kind/priority, a plain-language problem and impact, the triggering scenario, relative code references, and a concrete correction/test recipe. Clearly label reproduced failures, static findings, coverage gaps, optional improvements and questions. Group a long report for readability without silently dropping lower-priority findings. Keep the detailed evidence concise enough that the user can choose what to fix from the conversation; a link to a report file alone is insufficient.
 
 Include discovered scope and review coverage, checks actually run, and unresolved or unfinished areas. Say that no application/test changes were made in the default scan. Saved records support the chat report and do not replace it. If nothing is confirmed, say no confirmed defects were found in the reviewed scope and identify untested boundaries. Close with a short example of the next message, such as “Fix F-001 and F-003”; do not begin that work without the user's instruction.
+
+For UI findings, include the screen/route, role and starting state, reproducible interaction steps, expected versus observed field/content/transition, and the evidence layer used. State separately whether browser interaction was executed, unavailable, or not authorized. A screenshot or backend pass alone is not an end-to-end verification.
 
 After an authorized repair, instead report the selected findings, changes, fresh verification and still-open items. Keep original IDs so the user can follow the same issues across turns.
 

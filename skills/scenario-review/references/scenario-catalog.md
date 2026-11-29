@@ -22,7 +22,7 @@ For each selected invariant, identify the entry point, enforcement boundary, obs
 | Async work and events | Can events arrive twice, late, or out of order? Can a worker crash after the side effect but before acknowledgement? | Trace enqueue/commit boundaries, retry policy, deduplication, and terminal failure behavior. |
 | Time and lifecycle | Do expiration, timezone boundaries, scheduled execution, or credential revocation affect the rule? | Use a controlled clock; test exact boundary semantics from requirements rather than wall-clock sleeps. |
 | Collections and scale | Are filtering, ordering, pagination, or batch operations consistent at boundaries? | Deterministic ordering, cross-page omissions/duplicates, batch partial failures; use bounded local data. |
-| User interaction | Can repeated submission, refresh, back navigation, failed loading, or keyboard interaction break the selected flow? | User-observable state and recoverability; distinguish client affordances from server enforcement. |
+| User interaction | Are required/conditional fields present and unauthorized controls absent? Do displayed values, validation, next/back steps and failed submissions match the flow's contract? | Use [ui-scenarios.md](ui-scenarios.md); distinguish source, component and real-browser evidence, and client behavior from server enforcement. |
 | Compatibility and change | Can existing clients, old records, or mixed worker versions encounter the changed behavior? | Relevant contracts, representative old data, and migration assumptions. Do not run a live migration as a review check. |
 
 ## Domain cues

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout fixture</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; margin: 2rem auto; max-width: 42rem; padding: 0 1rem; }
+    label { display: block; margin: 1rem 0; }
+    input, select, button { font: inherit; padding: .5rem; }
+    input, select { display: block; width: min(95%, 24rem); }
+    button { margin-right: .5rem; }
+    [hidden] { display: none !important; }
+    [role="alert"] { color: #9b1c1c; }
+    dt { font-weight: 600; margin-top: .75rem; }
+    dd { margin-left: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <p id="identity"></p>
+    <button id="admin-discount" type="button">Admin discount</button>
+    <p id="admin-result" role="status"></p>
+  </header>
+  <main>
+    <section id="details">
+      <h1>Details</h1>
+      <form id="details-form">
+        <label>Full name <input name="fullName" autocomplete="name" required></label>
+        <label>Email <input name="email" type="email" autocomplete="email" required></label>
+        <label>Customer type
+          <select name="customerType" id="customer-type">
+            <option value="personal">Personal</option>
+            <option value="company">Company</option>
+          </select>
+        </label>
+        <div id="company-fields" hidden>
+          <label>Company name <input name="companyName" id="company-name"></label>
+        </div>
+        <button type="submit">Continue</button>
+      </form>
+    </section>
+    <section id="review" hidden>
+      <h1>Review order</h1>
+      <dl>
+        <dt>Full name</dt><dd id="review-name"></dd>
+        <dt>Email</dt><dd id="review-email"></dd>
+        <dt>Customer type</dt><dd id="review-type"></dd>
+        <dt>Company name</dt><dd id="review-company"></dd>
+        <dt>Company tax ID</dt><dd id="review-tax"></dd>
+      </dl>
+      <p id="order-error" role="alert"></p>
+      <button id="back" type="button">Back</button>
+      <button id="place-order" type="button">Place order</button>
+    </section>
+    <section id="confirmation" hidden>
+      <h1>Order placed</h1>
+      <p id="order-reference"></p>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

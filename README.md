@@ -4,7 +4,7 @@
 
 ShipSure is an open-source skill that helps you discover which behaviors your code gets wrong, which scenarios are missing, and what needs testing. It scans your existing project and presents a prioritized issue list directly in the chat, with evidence and concrete correction/test plans. The scan leaves application code and tests unchanged. You decide what the assistant fixes afterward.
 
-**Currently tested only with Codex**, using small synthetic Python projects. ShipSure's workflow runs through Codex and its normal development tools; broader real-world reliability and behavior in other coding assistants have not been validated.
+**Currently tested only with Codex**, using small synthetic Python projects and a local HTML/JavaScript checkout. ShipSure's workflow runs through Codex and its normal development tools; broader real-world reliability and behavior in other coding assistants have not been validated.
 
 ## Quick Start — Codex
 
@@ -28,7 +28,7 @@ Open the project you want to improve in Codex. In that project's chat, paste:
 $scenario-review
 ```
 
-Codex discovers the project's modules and flows, investigates missing scenarios and failures, and returns the findings in the same chat. **No application code or tests are changed during the scan.** Safe existing checks or inline probes may run. You do not need to supply a list of modules, suspected bugs, or test cases.
+Codex discovers the project's modules, UI screens and flows, investigates missing scenarios and failures, and returns the findings in the same chat. **No application code or tests are changed during the scan.** Safe existing checks or inline probes may run. You do not need to supply a list of modules, suspected bugs, or test cases.
 
 ### 3. Read the list, then request the fixes you want
 
@@ -66,9 +66,19 @@ An illustrative report might contain:
 
 These are examples, not findings from your project. Actual findings distinguish demonstrated behavior defects, missing test coverage, optional improvements, and unanswered product decisions.
 
+## UI fields and user journeys
+
+When your project has an interface, the scan includes its screens and steps, alongside the underlying code and APIs. It checks which fields and actions should be present, absent, required, editable or disabled for each relevant role and state; whether displayed information matches the user's input and selected record; and whether validation, next/back navigation, submission failures and retries preserve the expected flow.
+
+For example, it can investigate a company checkout missing a required tax ID input, an administrator-only control shown to a member, or an error response followed by a false success screen. Expected behavior must come from your project's requirements, contracts or supported invariants. An unfamiliar design or a field common in other products is not automatically a defect.
+
+**A passing backend test does not establish that the UI works.** ShipSure uses existing component tests or an available, authorized browser runner to exercise rendered interactions. Reports distinguish source inspection, component checks, real-browser execution and visual observations. A UI finding includes the screen, role, starting state, interaction steps, expected/observed behavior and a regression-test plan.
+
+Your application needs a runnable local/test environment and suitable tools for browser verification. ShipSure does not install browser tooling or change project dependencies during a scan. If a prerequisite is missing, it reviews the source and explicitly reports which UI checks were not run. Access to your existing browser tabs, windows or signed-in sessions requires your explicit permission for the current task; isolated tests use fresh contexts and synthetic/test accounts.
+
 ## Workflow
 
-1. Discover first-party modules, user/API/background flows, business rules, permissions, and tests, maintaining an inventory of review coverage.
+1. Discover first-party modules, UI screens/fields, user/API/background flows, business rules, permissions, and tests, maintaining an inventory of review coverage.
 2. Investigate behavior across those areas and their connections, using code evidence and local reproduction when practical.
 3. Present the prioritized issue list in the chat, with impact, evidence, a correction plan and a meaningful test scenario.
 4. After a user correction request, implement the selected fixes and verify them with the relevant checks.
@@ -87,7 +97,7 @@ Default scans keep application code and tests unchanged. Explicit read-only or n
 
 ## Validation and compatibility
 
-**Evaluated in Codex only so far.** The [chat-report validation](evaluations/chat-report-validation.md) checked the default no-code-edit report and an ordinary follow-up repair request on a synthetic Python fixture. Earlier [reservation](evaluations/validation.md) and [discovery](evaluations/discovery-validation.md) results are historical Codex evaluation snapshots.
+**Evaluated in Codex only so far.** The [UI validation](evaluations/ui-validation.md) records the local HTML/JavaScript evaluation and its actual browser evidence. The [chat-report validation](evaluations/chat-report-validation.md) checked the default no-code-edit report and an ordinary follow-up repair request on a synthetic Python fixture. Earlier [reservation](evaluations/validation.md) and [discovery](evaluations/discovery-validation.md) results are historical Codex evaluation snapshots.
 
 The skill is supplied as instructions and reference files, and Codex performs the actual repository inspection, diagnostics and user-requested edits. Behavior in other coding assistants has not been tested. The current evidence also does not establish effectiveness across large real-world projects or other language/framework stacks.
 
@@ -102,6 +112,7 @@ skills/
     └── references/
         ├── discovery-workflow.md
         ├── scenario-catalog.md
+        ├── ui-scenarios.md
         └── record-format.md
 ```
 
@@ -119,7 +130,7 @@ Records use stable IDs and preserve prior run evidence so a later review can res
 
 Issues and proposals are welcome. Useful starting points include real examples of missed scenarios, evidence-based review practices, and tests that demonstrate a failure and verify its fix. Remove private code, credentials, and personal information from public contributions.
 
-Use the [behavioral evaluation](evaluations/README.md) for review-only scope and resumable records, and the [project discovery evaluation](evaluations/discovery.md) for a run without a supplied list of modules or defects. Passing a fixture's baseline tests alone does not validate the skill.
+Use the [behavioral evaluation](evaluations/README.md) for review-only scope and resumable records, the [project discovery evaluation](evaluations/discovery.md) for a run without a supplied list of modules or defects, and the [UI evaluation](evaluations/ui.md) for rendered fields and user journeys. Passing a fixture's baseline tests alone does not validate the skill.
 
 ## License
 

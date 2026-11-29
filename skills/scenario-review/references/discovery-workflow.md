@@ -14,6 +14,8 @@ For each area, identify:
 - State transitions, persisted effects, permissions, and upstream/downstream dependencies.
 - The requirement or invariant being evaluated and the checks that currently support it.
 
+For projects with an interface, include routes/screens, conditional field rules, displayed data and user transitions as first-party areas. Read [ui-scenarios.md](ui-scenarios.md) and trace complete rendered journeys through their handlers and responses. Do not restrict the inventory to APIs or use passing backend tests as UI coverage.
+
 Inventory exclusions explicitly: generated/vendored material, archived samples, inaccessible services, and anything outside a user-specified boundary. Do not label inaccessible or unexamined first-party areas as reviewed. Private configuration need not be opened to establish that an integration exists.
 
 ## Investigate the connections
@@ -39,7 +41,7 @@ Choose tests that reach the relevant failure boundary:
 | A pure business rule or exact boundary | Unit test with representative inputs and observable outputs. |
 | Authorization, middleware, request/response behavior | Public application entry point or API integration test, including no-side-effect assertions for rejection. |
 | Atomicity, constraints, or persistence semantics | An isolated integration test against the relevant storage behavior; an in-memory mock cannot establish database guarantees. |
-| A user interaction or UI/server mismatch | Existing component/browser test tooling with required session permissions; otherwise inspect and identify what remains unexecuted. |
+| A user interaction, required/forbidden field, or UI/server mismatch | Follow [ui-scenarios.md](ui-scenarios.md); use existing component/isolated-browser tooling with required permissions and assert rendered behavior. Otherwise trace the source and mark UI execution unverified. |
 | Provider/event compatibility | Contract fixture plus local integration where available; distinguish mocked behavior from a real provider result. |
 
 Identify actual runner commands from repository configuration. If none exists, describe a minimal test approach and the missing prerequisite; do not claim a made-up command ran. When implementation is authorized, add the focused regression using the existing stack before the correction where practical.
