@@ -64,10 +64,12 @@ Describe each useful scenario as **actor + preconditions + action + expected obs
 
 Trace the scenario through implementation and tests. For each candidate, distinguish:
 
-- **Behavior defect:** reachable behavior contradicts a supported expectation. Cite the trigger, impact, and code path; reproduce locally when practical. A conclusive static trace can support a finding, but is not an executed test.
+- **Behavior defect:** reachable behavior contradicts an explicit rule or a well-supported expectation inferred from the interface, workflow or data contracts. A separately written requirement is not mandatory; follow the classification guidance in [references/behavior-model.md](references/behavior-model.md). Cite the trigger, expectation basis, impact, and code path; reproduce locally when practical. A conclusive static trace can support a finding, but is not an executed test.
 - **Coverage gap:** a meaningful scenario lacks sufficient verification. Missing tests alone do not prove broken behavior; show what existing tests fail to establish.
 - **Improvement opportunity:** project-specific evidence supports a useful enhancement, but no established requirement is violated. Describe the benefit and tradeoff; do not implement a new feature under the authority to fix defects.
 - **Open question:** expected behavior or necessary evidence is unknown. Record the decision or evidence needed, without presenting it as a confirmed defect.
+
+Keep kind, priority, evidence and edit authority independent. A low-severity or source-proven defect still needs a correction; do not label it optional because it lacks a written specification, an executed browser check or permission to edit. Reserve optional improvements for coherent existing behavior with an additional proposed benefit. Reassess prior finding labels without changing their IDs or inventing prior user requirements.
 
 Check for enforcement in middleware, database constraints, shared domain services, and provider contracts before reporting a gap. If the evidence resolves a candidate, close it with the reason. Merge symptoms sharing a root cause while preserving links to their scenarios. Prioritize by plausible impact and reachability; avoid severity based on a hypothetical worst case.
 
@@ -98,6 +100,8 @@ Store only the code references and sanitized evidence needed to explain the resu
 ## Finish with evidence and limits
 
 The default deliverable is a prioritized issue list visible in the chat itself. Use a numbered list or compact table with stable finding IDs, kind/priority, a plain-language problem and impact, the triggering scenario, relative code references, and a concrete correction/test recipe. Clearly label reproduced failures, static findings, coverage gaps, optional improvements and questions. Group a long report for readability without silently dropping lower-priority findings. Keep the detailed evidence concise enough that the user can choose what to fix from the conversation; a link to a report file alone is insufficient.
+
+For behavior defects, explicitly state that correction is needed; present the correction as the remedy to the defect, not an optional feature suggestion. Give the expectation's actual basis (user instruction, documented contract or supported inference) separately from whether execution reproduced the behavior. This wording does not authorize automatic repair.
 
 Include discovered scope and review coverage, checks actually run, and unresolved or unfinished areas. Say that no application/test changes were made in the default scan. Saved records support the chat report and do not replace it. If nothing is confirmed, say no confirmed defects were found in the reviewed scope and identify untested boundaries. Close with a short example of the next message, such as “Fix F-001 and F-003”; do not begin that work without the user's instruction.
 

@@ -91,6 +91,10 @@ For each relevant goal, it maps the starting facts, branch decisions, allowed tr
 
 These are illustrations, not rules imposed on every project. Expected behavior comes from user instructions, product documentation, contracts and supported inferences. If a consequential rule is missing or conflicting, the assistant records the uncertainty and asks a focused product question while continuing other work. It cannot infer every unstated product intention from code alone.
 
+A written specification is not required to identify a supported behavior defect. The interface's stated effect, reachable workflow and complete data path can establish a contradiction—for example, a required editable value presented as being saved but silently discarded while the action reports success. ShipSure checks for intentional validation/confirmation before drawing that conclusion. It keeps defect kind, severity and execution evidence separate: a P2/P3 or source-proven defect still calls for correction. Optional improvements apply to coherent existing behavior with a proposed extra benefit. Previous labels are reassessed against fresh evidence, preserving finding IDs and history.
+
+The [classification validation](evaluations/classification-validation.md) tests this distinction on a project without a written returning-user rule and with an earlier optional label.
+
 You do not need to enumerate screens or test cases, create a configuration file or enable a separate mode. `$scenario-review` uses this workflow by default. You can supply extra product rules in ordinary language in the same chat; they become project-local review context under the normal record/privacy rules. The scan reports which discovered areas, branches and transitions were investigated and which checks ran. It does not promise every possible scenario or universal correctness.
 
 ## Workflow

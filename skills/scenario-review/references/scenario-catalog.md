@@ -63,4 +63,6 @@ Rank a confirmed defect using its demonstrated reachability and impact:
 
 For coverage gaps, prioritize the risk of the unverified scenario and label that rationale as coverage risk, not observed damage. Leave an open question unranked when its impact depends on the answer.
 
+P2/P3 describes bounded impact, not optionality. A supported contradiction remains a behavior defect even when its expected behavior is inferred rather than explicitly documented; apply [behavior-model.md](behavior-model.md) before assigning an improvement or open-question label.
+
 Use the project's coverage inventory to continue beyond one flow in a whole-project run. Investigated, blocked and deferred are different dispositions; deferred work does not mean the requested scan is complete. Do not generate low-value permutations to inflate counts or claim a coverage percentage without a defined, measured denominator.

@@ -18,6 +18,23 @@ When requirements are thin, derive candidate expectations from concrete product 
 
 Record useful rules in the existing project map, with their source and status, using the normal privacy/no-write rules. A plain-language rule supplied later in chat updates that model and the affected scenarios. No mandatory setup file or special configuration language is needed. Do not silently propagate one project's rule into another project.
 
+## Classify contradictions without requiring a written specification
+
+A behavior defect does not require the user to state every rule or a README to document it. A supported expectation can follow from the product's own observable contract: a form/action's stated effect, an established workflow, data that downstream code requires, or an invariant preserved elsewhere. Label that basis as an inference and show why it is supported. Do not treat absence of a written requirement as evidence that a demonstrated contradiction is optional.
+
+For a candidate contradiction, establish the reachable actor/state, what the interface or public operation requires/promises, and what the full code path actually does. Trace submitted input through validation, comparison, persistence and external consumers before deciding it has no purpose. Check a contrasting case and plausible intentional behavior. A required editable input presented as being saved, but silently discarded for an existing record while success is shown, can establish a workflow defect without a separately written rule. A genuine confirmation input that is checked before proceeding has a purpose even when it is not stored. Do not confuse unused data with deliberately verified, derived or hidden control data.
+
+| Evidence and expectation | Classification |
+| --- | --- |
+| Reachable behavior contradicts an explicit rule or a well-supported interface/workflow/data invariant | Behavior defect; correction needed, with the expectation basis and evidence layer stated. |
+| A meaningful case lacks verification, without evidence it behaves incorrectly | Coverage gap; do not claim a reproduced failure. |
+| The flow is internally coherent; a proposed addition or alternative would provide an extra benefit | Optional improvement; explain the benefit and tradeoff. |
+| Concrete evidence leaves multiple plausible intended behaviors and choosing between them changes correctness | Open product question; identify the competing interpretations, not merely the absence of documentation. |
+
+Keep defect kind, priority, expectation basis, execution evidence and authority to edit separate. A bounded inconvenience can be a P2/P3 behavior defect; low severity does not make it optional. A conclusive source trace can establish a defect with browser verification still not run. Conversely, a failing test against an invented expectation does not establish a product defect. Known defects remain open during a report-only scan; lack of repair authorization must not change them into suggestions.
+
+When resuming an old report, reassess weak labels against current evidence. If an earlier optional item is a supported contradiction, retain its finding ID, change its kind and explain the new reasoning in the current report and run history. Do not claim the user previously specified a rule when the expectation was actually inferred. Do not require the user to restate an inferable rule merely to enable reclassification or an already-authorized repair.
+
 ## Derive decision branches and meaningful contrasts
 
 Create a small decision table where the outcome depends on history or state:

@@ -79,9 +79,12 @@ Use IDs such as `F-001`, linked to one or more scenarios. A useful entry contain
 - **State:** `open`, `resolved`, `deferred`, or `dismissed`. Explain deferred/dismissed decisions.
 - **Scenario IDs and trigger:** actor, preconditions, action, expected versus actual result.
 - **Evidence:** relative file paths with symbols/line references, requirement source, and run/check IDs. Distinguish static reasoning from executed reproduction.
+- **Expectation basis:** actual user instruction, documented contract, or supported inference from interface/workflow/data evidence. A written requirement is not mandatory for a supported defect; never invent a prior user instruction. Keep this separate from execution status and priority. A behavior defect calls for correction even when the scan has no edit authority.
 - **Impact and uncertainty:** affected cases, confidence limits, missing evidence or product decision.
 - **Correction and verification recipe:** supported expectation; affected files/boundary and proposed or applied change; test level; fixture/input; assertions on responses, persisted state and side effects; actual runner command or missing prerequisite; exact evidence for resolution and remaining boundaries. For a decision-dependent item, name the unresolved choice before proposing implementation.
 - **History:** first-seen and last-assessed run IDs; link relevant prior dispositions.
+
+When evidence warrants reclassifying an earlier optional item as a defect (or the reverse), preserve its ID and prior run, and record why the kind changed. Do not anchor on a stale label or turn missing documentation into an optionality decision; use the criteria in [behavior-model.md](behavior-model.md).
 
 An implemented patch with blocked verification stays open with “implemented; verification blocked.” Resolve a behavior defect only when relevant checks support the correction; resolve a coverage gap when a meaningful check is added and successfully executed. Resolve an open question when its answer/source is recorded, then reassess affected scenarios. An improvement opportunity remains proposed until a user decision; resolve it only after authorized implementation and relevant verification. A finding disproved by additional evidence is dismissed with that evidence, not silently deleted.
 
