@@ -54,6 +54,8 @@ Read [references/ui-scenarios.md](references/ui-scenarios.md) when the project i
 
 Trace the interface and its underlying implementation together. Use existing component or isolated browser checks when available and authorized; do not treat an API test as proof that a field is rendered or a user can complete the flow. Keep source-only, simulated-DOM, real-browser and visual observations distinct. If runtime tooling, test data or permission is missing, continue the source review and label the affected UI execution as blocked/not run with the concrete prerequisite. Do not claim the interface passed.
 
+For data-driven interfaces, follow [references/ui-state.md](references/ui-state.md). Map actions to the views and derived values they must update, then observe the original mounted screen after success/failure before navigating or reloading. Check applicable shared-state, optimistic-update, async ordering and interaction-lifecycle boundaries from the project's architecture. A refresh that makes the result appear can reveal a defect; it must not silently repair the state before the assertion.
+
 Existing user browser tabs, windows and signed-in sessions require explicit permission for the current task, including read-only inspection. An authorized isolated test browser must use a fresh temporary context and fixture/test data. Follow the host's browser-control rules and do not reuse a user's profile, cookies or sessions. Default scans still do not edit application/test files or install missing tooling.
 
 ## Derive and investigate scenarios

@@ -8,6 +8,8 @@ The [behavior-model evaluation](behavior.md) tests deriving contrasting and conn
 
 The [classification evaluation](classification.md) checks supported defects without written product rules, reassessment of stale optional labels, and preservation of meaningful verification inputs.
 
+The [UI state evaluation](ui-state.md) checks original-screen updates, rejected optimistic changes and response ordering, with legitimate filtered-out results as a contrasting case.
+
 Use a disposable copy of `reservations/` to exercise the skill through a real coding assistant. Keep this rubric outside the evaluating assistant's context. Give it only the skill folder, fixture files, and one request at a time. Do not run repair evaluation in the canonical fixture: its gaps are intentional.
 
 The fixture requires Python 3 and the standard library. Copy it to an empty temporary directory, optionally initialize a local Git repository to exercise record exclusions, and record the initial hashes of `app.py` and `test_app.py`. No network, browser, credentials, or deployment is needed. Run `python3 -m unittest discover -s . -p 'test_*.py' -v` there to establish the baseline: three tests pass while relevant behavior remains unchecked.

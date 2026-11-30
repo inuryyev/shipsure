@@ -68,6 +68,8 @@ A `supported` static assessment can have `not-run` verification. A failing suite
 
 For UI scenarios also record the screen/route and step, role/test data, interaction sequence, expected versus observed rendered fields/content/transition, and evidence layer (`source`, `component`, `browser`, or `visual`). Record the actual browser/runtime and viewport for browser-dependent checks, plus safely observed request/state outcomes where relevant. Source inspection is not an executed UI check; a passing API check does not make the linked browser scenario `observed-passing`. Missing tools, test accounts or session permission must be explicit blockers/limits.
 
+For UI synchronization/timing scenarios, include the active query/filter/page/context, the action and completion signal, affected views/derived values, state before and after on the same mounted screen, and a separately recorded reload/re-entry comparison. Record response ordering or a controlled delay/interception, and distinguish server state from optimistic/pending/confirmed display. A refreshed view must not be substituted for the original post-action observation.
+
 For stateful or branching scenarios, include starting persisted state and how it was established, session/view state, the ordered actions, required and forbidden outcomes, unchanged data/identity/capabilities, and the contrasting branch or later journey being checked. Record relevant reload/re-entry observations separately from immediate success. A seed, direct API call or mock used to isolate a branch must not be presented as an end-to-end user journey.
 
 ## Finding ledger: `findings.md`

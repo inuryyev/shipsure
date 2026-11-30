@@ -8,6 +8,8 @@ Discover routes, templates, page/component trees, dialogs, forms and multi-step 
 
 Use [behavior-model.md](behavior-model.md) to derive different expected journeys from persisted history and business rules, not just the visible screen. The same route and role can require different steps for different record states. Compare both sides of a condition, and follow a transition into the next task, reload and re-entry where relevant; individual screens passing in isolation does not establish that their combined journey works.
 
+For interfaces that fetch or mutate data, read [ui-state.md](ui-state.md). Include the action's affected lists, details, counts, selected items and cached views in the map. Check the mounted screen before refresh as well as re-entry; otherwise tests can hide client synchronization failures.
+
 Build a compact screen/step matrix in the project map for relevant actors and states:
 
 | What to capture | Examples of an explicit rule |
@@ -29,6 +31,7 @@ Cover the main journey and the meaningful adjacent failures for each discovered 
 - **Information:** stale or mismatched summary values, cross-record/tenant data, formatting/units that change meaning, empty/loading/error content, and server rejection details that the user needs to recover.
 - **Transitions:** next/back, submit/Enter, cancel/reopen, refresh or direct navigation where supported. Assert that validation failures and unsuccessful requests do not advance to success. Check preserved input and recovery actions.
 - **Timing:** pending requests, repeat clicks, out-of-order results and retry after failure where relevant. A disabled button does not prove server idempotency, and a server-side check does not prove usable client behavior.
+- **State consistency:** create/edit/delete outcomes on the current screen, matching list/detail/summary values, conditional filtering and pagination, optimistic rejection/reconciliation, and stale responses after a newer action. Derive cases from actual data ownership and consumers using [ui-state.md](ui-state.md).
 - **Usability boundaries:** accessible control names, keyboard reachability, focus recovery, and responsive clipping/overlap when those affect completing the flow. Do not turn a scenario review into an unsolicited visual redesign.
 
 Distinguish UI policy from server authorization. A forbidden control displayed while the API correctly rejects its action is a UI defect; it is not evidence of a successful authorization bypass. Conversely, hiding a control does not establish backend enforcement. Never count an intentional hidden CSRF/token field as forbidden simply because it is invisible.

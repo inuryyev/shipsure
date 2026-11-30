@@ -16,6 +16,8 @@ For each area, identify:
 
 For projects with an interface, include routes/screens, conditional field rules, displayed data and user transitions as first-party areas. Read [ui-scenarios.md](ui-scenarios.md) and trace complete rendered journeys through their handlers and responses. Do not restrict the inventory to APIs or use passing backend tests as UI coverage.
 
+For a data-driven UI, trace reads and writes through local/shared state, cache identities, subscriptions and rendering consumers. Use [ui-state.md](ui-state.md) to derive scenarios from those connections, including changes that succeed on the server while the current screen remains stale. Static pages need no invented data layer.
+
 Inventory exclusions explicitly: generated/vendored material, archived samples, inaccessible services, and anything outside a user-specified boundary. Do not label inaccessible or unexamined first-party areas as reviewed. Private configuration need not be opened to establish that an integration exists.
 
 ## Investigate the connections

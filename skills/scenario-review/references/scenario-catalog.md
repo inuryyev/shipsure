@@ -27,6 +27,7 @@ For each selected invariant, identify the entry point, enforcement boundary, obs
 | Time and lifecycle | Do expiration, timezone boundaries, scheduled execution, or credential revocation affect the rule? | Use a controlled clock; test exact boundary semantics from requirements rather than wall-clock sleeps. |
 | Collections and scale | Are filtering, ordering, pagination, or batch operations consistent at boundaries? | Deterministic ordering, cross-page omissions/duplicates, batch partial failures; use bounded local data. |
 | User interaction | Are required/conditional fields present and unauthorized controls absent? Do displayed values, validation, next/back steps and failed submissions match the flow's contract? | Use [ui-scenarios.md](ui-scenarios.md); distinguish source, component and real-browser evidence, and client behavior from server enforcement. |
+| UI state and async lifecycle | Does a completed action update the currently relevant views without a manual refresh? Can failed optimistic actions, stale responses or departed contexts corrupt what remains visible? | Use [ui-state.md](ui-state.md); compare the original screen, server outcome and later reload under the same filters/context, with controlled timing where relevant. |
 | Compatibility and change | Can existing clients, old records, or mixed worker versions encounter the changed behavior? | Relevant contracts, representative old data, and migration assumptions. Do not run a live migration as a review check. |
 
 ## Domain cues

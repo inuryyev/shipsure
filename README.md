@@ -76,6 +76,10 @@ For example, it can investigate a company checkout missing a required tax ID inp
 
 Your application needs a runnable local/test environment and suitable tools for browser verification. ShipSure does not install browser tooling or change project dependencies during a scan. If a prerequisite is missing, it reviews the source and explicitly reports which UI checks were not run. Access to your existing browser tabs, windows or signed-in sessions requires your explicit permission for the current task; isolated tests use fresh contexts and synthetic/test accounts.
 
+For data-driven screens, ShipSure traces each action into the views and derived values that should update. It checks successful create/edit/delete results **on the original mounted screen before refresh**, and uses a later reload as diagnostic evidence. A saved item appearing only after refresh can expose a client-state defect even when backend tests pass. Active filters, ordering, pagination and intentionally delayed/snapshot views are considered before declaring an item missing.
+
+Related scenarios come from the project's actual state/data connections: list/detail/count consistency, optimistic rejection and recovery, older requests overwriting newer searches, pending actions during navigation, stale form/dialog state, and relevant keyboard/focus/layout barriers. These checks complement field and business-flow review; they are not a promise to find every possible interface defect. The [UI state validation](evaluations/ui-state-validation.md) records a local rendered-behavior evaluation, including positive filter cases.
+
 ## Scenarios adapt to the project
 
 ShipSure derives review questions from the product it discovers. Its references provide reasoning patterns, not a fixed list of required screens or features. A marketplace, document-processing library and background worker can have different actors, state and invariants. A project without a UI does not acquire imaginary screens or account flows.
@@ -135,6 +139,7 @@ skills/
         ├── discovery-workflow.md
         ├── scenario-catalog.md
         ├── ui-scenarios.md
+        ├── ui-state.md
         └── record-format.md
 ```
 
